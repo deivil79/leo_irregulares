@@ -26,7 +26,7 @@ No se necesita Node.js, compilación, GitHub Actions ni configurar rutas absolut
 Las formas y significados siguen la hoja original, salvo pequeñas erratas detectadas en la extracción del PDF y corregidas contrastando la página visual (fit; mean/significar; fly/flew/flown; shoot/filmar).
 
 - **Can** y **may** se mantienen como aparecen en la hoja, pero son verbos modales y no tienen un participio propio equivalente a los verbos comunes. Por eso la práctica escrita solo pregunta su columna de pasado.
-- La hoja indica **bear · bore · born = soportar/aguantar**; en el uso corriente de «soportar» corresponde generalmente **borne**, mientras que **born** se usa en «be born» («nacer»). Conservamos la forma de la hoja para no contradecirla silenciosamente; conviene contrastarlo con el profesor.
+- **Errata corregida respecto al PDF:** para el significado «soportar/aguantar», la aplicación utiliza **bear · bore · borne**. La lista impresa contiene «born», forma reservada generalmente para el sentido de nacimiento, como en «be born» («nacer»).
 - En **be**, la columna de pasado incluye tanto **was** como **were**, y se acepta cualquiera de las dos (o ambas).
 - Con formas dobles como **burnt/burned** se acepta cualquiera de las dos.
 - **Read** se escribe igual en las tres columnas, pero el pasado y el participio se pronuncian /red/.
