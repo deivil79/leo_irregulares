@@ -3,7 +3,8 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
   const KEY = "leo-irregular-quest-v1";
-  const TODAY = () => new Date().toISOString().slice(0,10);
+  const DAY_ID = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+  const TODAY = () => DAY_ID(new Date());
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const shuffle = a => [...a].sort(() => Math.random() - .5);
   const getStats = id => state.stats[id] || {right:0,wrong:0,streak:0,due:0};
@@ -49,9 +50,9 @@
     const dates=new Set(state.days);
     let cursor = new Date();
     // Se puede mantener la racha de ayer antes de practicar hoy.
-    if(!dates.has(cursor.toISOString().slice(0,10))) cursor.setDate(cursor.getDate()-1);
+    if(!dates.has(DAY_ID(cursor))) cursor.setDate(cursor.getDate()-1);
     let n=0;
-    while(dates.has(cursor.toISOString().slice(0,10))){n++;cursor.setDate(cursor.getDate()-1);}
+    while(dates.has(DAY_ID(cursor))){n++;cursor.setDate(cursor.getDate()-1);}
     return n;
   }
   function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastHandle);toastHandle=setTimeout(()=>t.classList.remove("show"),2400);}
