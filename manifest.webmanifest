@@ -1,0 +1,19 @@
+{
+  "name": "Irregular Quest — Verbos de Leo",
+  "short_name": "Leo Verbs",
+  "description": "Tarjetas, entrenamiento y test de los 128 verbos irregulares de la lista de clase.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fc",
+  "theme_color": "#111a33",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
