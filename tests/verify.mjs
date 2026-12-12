@@ -20,4 +20,5 @@ assert.equal(get("Shoot").meaning,"disparar/filmar");
 assert.equal(get("Lie (in bed)").part,"lain");
 assert.equal(get("Lie (to not tell the truth)").past,"lied");
 assert.equal(get("May").part,"-");
+assert.equal(get("Bear").part,"borne","Soportar/aguantar se conjuga bear-bore-borne");
 console.log("✔ 128 verbos, 17 bloques y datos clave verificados");
