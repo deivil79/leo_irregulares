@@ -1,0 +1,19 @@
+name: Comprobar la web de Leo
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Comprobar sintaxis de JavaScript
+        run: |
+          node --check data.js
+          node --check app.js
+          node --check sw.js
+          node --check tests/verify.mjs
+      - name: Revisar la lista del colegio
+        run: node tests/verify.mjs
