@@ -81,7 +81,7 @@ const VERBS_TEXT = `
 8|Take|took|taken|agarrar/tomar
 8|Wake|woke|woken|despertar
 8|Write|wrote|written|escribir
-9|Bear|bore|born|soportar, aguantar
+9|Bear|bore|borne|soportar, aguantar
 9|Blow|blew|blown|soplar/estallar
 9|Draw|drew|drawn|dibujar/atraer
 9|Fly|flew|flown|volar
