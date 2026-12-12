@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a33">
+  <meta name="description" content="Aprende los 128 verbos de inglés de la lista de clase de Leo. Tarjetas, práctica, exámenes y repaso inteligente.">
+  <title>Leo · Irregular Quest</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">L<span class="brand-spark">★</span></span><span class="brand-copy"><strong>Irregular Quest</strong><small>La aventura de Leo · Inglés 1.º ESO</small></span></a>
+      <div class="top-actions"><span class="streak-chip" id="streak-chip" title="Días que has practicado">🔥 0 días</span><button class="icon-button" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">☾</button></div>
+    </header>
+    <div class="toolbar">
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab active" data-view="inicio">⌂ <span>Inicio</span></button>
+        <button class="tab" data-view="tarjetas">◈ <span>Tarjetas</span></button>
+        <button class="tab" data-view="practica">✎ <span>Practicar</span></button>
+        <button class="tab" data-view="examen">✓ <span>Examen</span></button>
+        <button class="tab" data-view="lista">☰ <span>Lista</span></button>
+      </nav>
+      <label class="block-picker">📚 <span>Bloque</span><select id="block-select" aria-label="Elegir bloque"><option value="all">Todos los bloques</option></select></label>
+    </div>
+
+    <main id="main">
+      <section id="view-inicio" class="view active" aria-label="Inicio">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">✨ TU ENTRENAMIENTO DE INGLÉS</span>
+            <h1>¡A por los <em>irregular verbs</em>, Leo!</h1>
+            <p>Aprende poco a poco, practica sin miedo y demuestra todo lo que sabes. Cada fallo es una pista para mejorar.</p>
+            <div class="hero-buttons"><button class="button button-primary" data-go="tarjetas">Empezar a estudiar <span>→</span></button><button class="button button-light" data-go="practica">Hacer un reto ✎</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="hero-orbit"><div class="hero-inner"><strong>GO</strong><span>WENT</span><b>GONE</b></div></div><div class="float float-one">⭐</div><div class="float float-two">⚡</div><div class="float float-three">🚀</div></div>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="section-head"><div><span class="eyebrow dark">ELIGE TU CAMINO</span><h2>¿Qué hacemos hoy?</h2></div></div>
+        <div class="action-grid">
+          <button class="mode-card" data-go="tarjetas"><span class="mode-icon lavender">🃏</span><strong>Tarjetas mágicas</strong><span>Mira el verbo, dale la vuelta y comprueba si te lo sabes.</span><span class="mode-link">Estudiar →</span></button>
+          <button class="mode-card" data-go="practica"><span class="mode-icon peach">✍️</span><strong>Completa las formas</strong><span>Escribe el pasado y el participio. Aprende de tus errores.</span><span class="mode-link">Practicar →</span></button>
+          <button class="mode-card" data-go="examen"><span class="mode-icon mint">🏆</span><strong>Desafío cronometrado</strong><span>Un test de 10 o 20 preguntas para comprobar tu nivel.</span><span class="mode-link">Hacer examen →</span></button>
+          <button class="mode-card" data-go="lista"><span class="mode-icon blue">📖</span><strong>Tu diccionario</strong><span>Los 128 verbos de tu hoja, ordenados por bloques y buscables.</span><span class="mode-link">Ver verbos →</span></button>
+        </div>
+        <div class="home-bottom"><article class="panel"><div class="section-head"><div><h2>Tu misión de hoy</h2><p>Una pequeña sesión cada día funciona mejor que un atracón antes del examen.</p></div><span class="badge-soft">🎯 10 minutos</span></div><div id="mission-content"></div></article><article class="panel"><div class="section-head"><div><h2>Tu avance por bloques</h2><p>Identifica dónde vas mejor y qué necesitas repasar.</p></div></div><div id="block-progress"></div></article></div>
+      </section>
+
+      <section id="view-tarjetas" class="view" aria-label="Tarjetas de estudio">
+        <div class="page-title"><span class="eyebrow dark">01 · MEMORIZA</span><h1>Tarjetas de estudio 🃏</h1><p>Intenta recordar las dos formas antes de descubrir la respuesta. Después, evalúate.</p></div>
+        <div class="workspace"><div class="panel main-panel"><div class="row-between"><span id="flash-count" class="subtle">Tarjeta 1 de 1</span><div class="pill-switch" role="group" aria-label="Tipo de tarjetas"><button class="pill-option active" data-deck="all">Todas</button><button class="pill-option" data-deck="due">Para repasar</button><button class="pill-option" data-deck="wrong">Mis errores</button></div></div><div class="meter"><div id="flash-meter" style="width:0%"></div></div><div id="flash-space"></div><div class="flash-actions" id="flash-actions"></div></div><aside class="panel side-panel"><h3>💡 Cómo estudiar</h3><p>1. Di las formas en voz alta.<br>2. Gira la tarjeta.<br>3. Pulsa <b>«Lo sabía»</b> solo si lo recordabas sin ayuda.</p><div class="side-rule"></div><div id="flash-side-stats"></div><button class="link-button" id="flash-shuffle">🔀 Barajar tarjetas</button></aside></div>
+      </section>
+
+      <section id="view-practica" class="view" aria-label="Práctica escrita">
+        <div class="page-title"><span class="eyebrow dark">02 · ESCRIBE</span><h1>Entrena tu memoria ✍️</h1><p>Practica el pasado y el participio. Las dos variantes de la lista son válidas.</p></div>
+        <div class="workspace"><div class="panel main-panel"><div class="row-between"><span class="subtle" id="practice-count">Pregunta 1</span><label class="mini-check"><input type="checkbox" id="practice-hard"> Priorizar errores</label></div><div class="meter"><div id="practice-meter" style="width:0%"></div></div><div id="practice-space"></div></div><aside class="panel side-panel"><h3>🎓 Aprende con cada intento</h3><p>Escribe sin mirar la solución. Si fallas, podrás ver la forma correcta y repetirla después.</p><div class="side-rule"></div><div id="practice-side-stats"></div></aside></div>
+      </section>
+
+      <section id="view-examen" class="view" aria-label="Exámenes">
+        <div class="page-title"><span class="eyebrow dark">03 · DEMUESTRA</span><h1>El gran desafío 🏆</h1><p>Preguntas tipo test, tiempo limitado y corrección explicada. Tú decides cuándo intentarlo.</p></div>
+        <div class="workspace"><div class="panel main-panel" id="exam-space"></div><aside class="panel side-panel"><h3>🛡️ Normas del reto</h3><p>Los exámenes tienen 10 o 20 preguntas y 30 segundos por pregunta. El resultado orientativo es sobre 10; no sustituye al examen del colegio.</p><div class="side-rule"></div><div id="exam-history"></div></aside></div>
+      </section>
+
+      <section id="view-lista" class="view" aria-label="Listado completo">
+        <div class="page-title"><span class="eyebrow dark">04 · CONSULTA</span><h1>Tu lista de verbos 📖</h1><p>Exactamente los 128 verbos de la hoja de clase, manteniendo sus bloques y las variantes indicadas.</p></div>
+        <div class="panel"><div class="list-tools"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="list-search" type="search" placeholder="Busca en inglés o español…" autocomplete="off"></label><label class="mini-check"><input id="list-favorites" type="checkbox"> Solo favoritos ⭐</label><button class="button button-outline" id="list-print">🖨 Imprimir</button></div><div class="table-wrap"><table class="verb-table"><thead><tr><th>Infinitivo</th><th>Past simple</th><th>Past participle</th><th>Significado</th><th>Bloque</th><th><span class="sr-only">Favorito</span>⭐</th></tr></thead><tbody id="verbs-table"></tbody></table></div><p class="subtle" id="list-total"></p></div>
+      </section>
+    </main>
+    <footer><span>Hecho para estudiar con calma, a tu ritmo 💜</span><span>Basado en la lista de 9 páginas de clase · Datos guardados solo en este dispositivo</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
